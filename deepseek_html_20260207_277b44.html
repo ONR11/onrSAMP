@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMP MOBILE V5 | Premium Edition</title>
+    <!-- خطوط عربية واحترافية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <!-- مكتبة أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة animate.css للحركات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Toast notifications -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    
+    <style>
+        /* المتغيرات الأساسية للتصميم الفخم */
+        :root {
+            --primary: #6C5CE7;
+            --primary-dark: #4834d4;
+            --accent: #00cec9;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --error: #ff7675;
+            --dark-bg: #0f1014;
+            --dark-card: #1e1f26;
+            --light-bg: #f5f6fa;
+            --light-card: #ffffff;
+            --text-main: #ffffff;
+            --text-muted: #b2bec3;
+            --gradient: linear-gradient(135deg, #6C5CE7 0%, #00cec9 100%);
+            --shadow: 0 10px 30px rgba(0,0,0,0.3);
+            --border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* وضع الضوء */
+        .light-mode {
+            --dark-bg: #f5f6fa;
+            --dark-card: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --border: 1px solid rgba(0,0,0,0.1);
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--dark-bg); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--primary); 
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* مؤشر التقدم */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: var(--gradient);
+            z-index: 1001;
+            transition: width 0.3s ease;
+        }
+
+        /* عناصر التحكم */
+        .toggle-control {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .toggle-control:hover {
+            transform: scale(1.1) rotate(90deg);
+        }
+
+        .control-panel {
+            position: fixed;
+            top: 160px;
+            right: 20px;
+            background: var(--dark-card);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            border: var(--border);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transform: translateX(0);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 1;
+        }
+
+        .control-panel.hidden {
+            transform: translateX(120%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .control-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+        }
+
+        /* الهيدر العائم */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 16, 20, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .light-mode header {
+            background: rgba(245, 246, 250, 0.95);
+        }
+
+        header.scrolled {
+            padding: 15px 5%;
+            background: rgba(15, 16, 20, 0.98);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .light-mode header.scrolled {
+            background: rgba(245, 246, 250, 0.98);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-btn {
+            background: var(--gradient);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover { 
+            transform: translateY(-3px) scale(1.05); 
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, var(--dark-card) 0%, var(--dark-bg) 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.2;
+            top: -50px;
+            left: -50px;
+            border-radius: 50%;
+            animation: float 10s infinite alternate;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            filter: blur(150px);
+            opacity: 0.1;
+            bottom: -100px;
+            right: -100px;
+            border-radius: 50%;
+            animation: float 15s infinite alternate-reverse;
+        }
+
+        @keyframes float { 
+            0% { transform: translate(0, 0) rotate(0deg); } 
+            100% { transform: translate(30px, 50px) rotate(180deg); } 
+        }
+
+        .hero-content { 
+            z-index: 2; 
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 3s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 0 10px rgba(108, 92, 231, 0.3)); }
+            100% { filter: drop-shadow(0 0 20px rgba(0, 206, 201, 0.5)); }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: var(--border);
+            transition: all 0.3s ease;
+            min-width: 150px;
+        }
+
+        .light-mode .stat-item {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .cta-buttons { 
+            display: flex; 
+            gap: 20px; 
+            justify-content: center; 
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary { 
+            background: var(--gradient); 
+            color: #fff; 
+            box-shadow: var(--shadow); 
+        }
+        .btn-primary:hover { 
+            transform: translateY(-5px) scale(1.05); 
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.4); 
+        }
+        
+        .btn-outline { 
+            background: transparent; 
+            border: 2px solid var(--primary); 
+            color: var(--text-main); 
+        }
+        .btn-outline:hover { 
+            background: var(--gradient); 
+            color: #fff; 
+            transform: translateY(-5px) scale(1.05);
+            border-color: transparent;
+        }
+
+        /* قسم المعلومات التفصيلي */
+        .info-section { 
+            padding: 100px 5%; 
+            background: var(--dark-bg); 
+        }
+        
+        .tabs-container { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+        }
+
+        .tabs-header {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--dark-card);
+            border: var(--border);
+            color: var(--text-muted);
+            padding: 15px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            background: var(--gradient);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--dark-card);
+            padding: 50px;
+            border-radius: 20px;
+            border: var(--border);
+            animation: fadeIn 0.5s ease;
+            box-shadow: var(--shadow);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content.active { 
+            display: block; 
+        }
+
+        .tab-content h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.03);
+            padding: 25px;
+            border-radius: 15px;
+            border-right: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .light-mode .info-card {
+            background: rgba(0,0,0,0.03);
+        }
+
+        .info-card:hover { 
+            background: rgba(255,255,255,0.05); 
+            transform: translateX(-10px) translateY(-5px); 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .info-card h4 { 
+            margin-bottom: 10px; 
+            font-size: 1.2rem; 
+            color: #fff; 
+        }
+
+        .light-mode .info-card h4 {
+            color: var(--text-main);
+        }
+
+        .info-card p { 
+            color: var(--text-muted); 
+            font-size: 0.95rem; 
+        }
+
+        /* قسم الأسئلة الشائعة */
+        .faq-item {
+            background: var(--dark-card);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: var(--border);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* قسم الفريق */
+        .team-section { 
+            padding: 100px 5%; 
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #15161b 100%);
+        }
+
+        .light-mode .team-section {
+            background: linear-gradient(180deg, var(--light-bg) 0%, #e0e0e0 100%);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 50px auto 0;
+        }
+
+        .discord-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .discord-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: var(--shadow); 
+            border-color: var(--primary); 
+        }
+
+        /* قسم الإحصائيات */
+        .stats-section {
+            padding: 80px 5%;
+            background: var(--dark-bg);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--dark-card);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        /* نموذج التقديم */
+        .apply-section { 
+            padding: 100px 5%; 
+            display: flex; 
+            justify-content: center; 
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--dark-card);
+            padding: 50px;
+            border-radius: 20px;
+            border: var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .form-title { 
+            text-align: center; 
+            margin-bottom: 40px; 
+        }
+        .form-title h2 { 
+            font-size: 2.5rem; 
+            color: var(--primary); 
+            margin-bottom: 10px;
+        }
+
+        .form-group { 
+            margin-bottom: 25px; 
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .light-mode .form-control {
+            background: rgba(0,0,0,0.05);
+            border: 1px solid #ddd;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 10px 25px rgba(108, 92, 231, 0.4);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--dark-card);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+            border: var(--border);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--error);
+        }
+
+        .video-container {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* الفوتر */
+        footer {
+            background: #000;
+            padding: 60px 5% 30px;
+            border-top: 1px solid #222;
+        }
+
+        .light-mode footer {
+            background: #2d3436;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h5 {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .form-container { padding: 30px 20px; }
+            .tabs-header { flex-direction: column; }
+            .toggle-control { top: 80px; right: 15px; }
+            .control-panel { top: 140px; right: 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.5rem; }
+            .stats { gap: 20px; }
+            .stat-item { padding: 15px 20px; }
+            .btn { padding: 12px 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- مؤشر التقدم -->
+    <div class="progress-bar"></div>
+
+    <!-- زر التحكم الرئيسي -->
+    <button class="toggle-control" id="toggleControl">
+        <i class="fas fa-cog"></i>
+    </button>
+
+    <!-- لوحة التحكم -->
+    <div class="control-panel hidden" id="controlPanel">
+        <button class="control-btn" id="themeToggle" title="تبديل الوضع">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="control-btn" id="musicToggle" title="الموسيقى">
+            <i class="fas fa-music"></i>
+        </button>
+        <button class="control-btn" id="soundToggle" title="الأصوات">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>جولة في السيرفر</h2>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">شاهد جولة سريعة في مميزات سيرفرنا</p>
+            <div class="video-container">
+                <video id="tourVideo" controls>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-gamer-holding-a-gamepad-1758-large.mp4" type="video/mp4">
+                    متصفحك لا يدعم تشغيل الفيديو
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <header id="mainHeader">
+        <div class="logo" id="logoBtn">
+            <i class="fas fa-gamepad"></i> SAMP <span style="color:var(--primary)">V5</span>
+        </div>
+        <a href="https://discord.gg/AwHZhcSnyA" target="_blank" class="nav-btn">
+            <i class="fab fa-discord"></i> انضم للسيرفر
+        </a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>المستقبل في <br>SAMP MOBILE</h1>
+            <p>تجربة لعب غير مسبوقة، نظام اقتصادي متطور، وفريق إدارة محترف. هل أنت مستعد للسيطرة؟</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="playersCount">1250</span>
+                    <span class="stat-label">لاعب نشط</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">سيرفر</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">47</span>
+                    <span class="stat-label">مدير</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">284</span>
+                    <span class="stat-label">متصل الآن</span>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="https://discord.gg/AwHZhcSnyA" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-discord"></i> انضم للسيرفر
+                </a>
+                <a href="#info" class="btn btn-outline">
+                    <i class="fas fa-info-circle"></i> اكتشف المزيد
+                </a>
+                <button class="btn btn-outline" id="videoTourBtn">
+                    <i class="fas fa-video"></i> جولة مصورة
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المعلومات -->
+    <section class="info-section" id="info">
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <div class="tab-btn active" data-tab="apply-info">
+                    <i class="fas fa-user-shield"></i> لماذا تقدم؟
+                </div>
+                <div class="tab-btn" data-tab="earnings-info">
+                    <i class="fas fa-coins"></i> الأرباح والمكافآت
+                </div>
+                <div class="tab-btn" data-tab="beneficiary-info">
+                    <i class="fas fa-users"></i> من المستفيد؟
+                </div>
+                <div class="tab-btn" data-tab="faq-info">
+                    <i class="fas fa-question-circle"></i> الأسئلة الشائعة
+                </div>
+            </div>
+
+            <div id="apply-info" class="tab-content active">
+                <h3><i class="fas fa-bullhorn"></i> مميزات الانضمام لفريق الإدارة</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4><i class="fas fa-crown"></i> السلطة والاحترام</h4>
+                        <p>ستحصل على صلاحيات كاملة للتحكم في السيرفر وحل المشاكل فورياً، مما يكسبك احترام وتقدير مجتمع اللاعبين الكبير.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-terminal"></i> أوامر حصرية</h4>
+                        <p>الوصول لأوامر السيرفر السرية والمميزة التي لا يستطيع اللاعبون العاديون الوصول إليها، مما يسهل عليك أداء مهامك.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-graduation-cap"></i> تطوير المهارات</h4>
+                        <p>ستتعلم فن القيادة، إدارة الفرق، وحل النزاعات بأسلوب احترافي، وهي مهارات قيمة ستستفيد منها في حياتك العملية.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-gift"></i> مكافآت شهرية</h4>
+                        <p>نظام مكافآت دوري يضمن حصولك على عملات السيرفر، رتب VIP مجانية، وميزات خاصة تقديراً لجهودك.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="earnings-info" class="tab-content">
+                <h3><i class="fas fa-sack-dollar"></i> نظام الأرباح والمكافآت</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4><i class="fas fa-wallet"></i> راتب إداري ثابت</h4>
+                        <p>راتب يومي وأسبوعي من العملات الذهبية والنقود الافتراضية، يزداد مع ازدياد خبرتك ودرجتك الوظيفية.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-car-side"></i> مركبات حصرية</h4>
+                        <p>إمكانية قيادة واستخدام سيارات فارهة وموديلات حصرية لا تتوفر إلا للإدارة، مما يضفي عليك مظهراً مميزاً.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-home"></i> عقارات فاخرة</h4>
+                        <p>الحصول على منازل وقصور في أفضل المناطق بأسعار رمزية أو مجاناً كجزء من حزمة المزايا الإدارية.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-star"></i> رتب VIP مجانية</h4>
+                        <p>ترقيات مجانية ودائمة لرتب الـ VIP داخل السيرفر، تمنحك ميزات إضافية مثل الأسلحة والدرع والملابس الخاصة.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="beneficiary-info" class="tab-content">
+                <h3><i class="fas fa-hand-holding-heart"></i> الفائدة للجميع</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4><i class="fas fa-user-check"></i> للاعبين</h4>
+                        <p>توفير بيئة لعب نظيفة، منظمية، وخالية من الشغب والاختراقات، مما يضمن لهم متعة اللعب دون إزعاج.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-server"></i> للسيرفر</h4>
+                        <p>استقرار تام، زيادة ملحوظة في عدد اللاعبين النشطين، وسمعة طيبة تجذب المزيد من المجتمعات الأخرى.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-code-branch"></i> للمطورين</h4>
+                        <p>بيانات دقيقة وتقارير فورية عن الأخطاء (Bugs) والمشاكل التقنية، مما يسرع عملية التحديث والتطوير.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4><i class="fas fa-chart-line"></i> للاقتصاد</h4>
+                        <p>الرقابة المستمرة تمنع التضخم المالي، وتضمن توازن السوق بين العرض والطلب على السلع والخدمات.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="faq-info" class="tab-content">
+                <h3><i class="fas fa-question-circle"></i> الأسئلة الشائعة</h3>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>ما هي متطلبات التقديم؟</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>العمر 16+، خبرة سابقة في الإدارة، التزام 4 ساعات يومياً، معرفة جيدة بلعبة SAMP.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>كم تستغرق عملية المراجعة؟</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>تستغرق عملية المراجعة من 24 إلى 48 ساعة. سيتم التواصل معك عبر Discord.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>هل هناك فترة تجريبية؟</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>نعم، هناك فترة تجريبية لمدة أسبوع يتم تقييم أدائك خلالها.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإحصائيات -->
+    <section class="stats-section">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2 style="font-size: 2.5rem; color: var(--primary);">إحصائيات حية</h2>
+            <p style="color: var(--text-muted);">تابع تقدم السيرفر لحظة بلحظة</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-users" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                <h3 style="margin-bottom: 10px;">إجمالي اللاعبين</h3>
+                <div class="stat-number" style="font-size: 2rem;">1,247</div>
+                <div style="color: var(--success); margin-top: 10px; font-size: 0.9rem;">
+                    <i class="fas fa-arrow-up"></i> +12% هذا الأسبوع
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-clock" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                <h3 style="margin-bottom: 10px;">متوسط اللعب</h3>
+                <div class="stat-number" style="font-size: 2rem;">4.2h</div>
+                <div style="color: var(--success); margin-top: 10px; font-size: 0.9rem;">
+                    <i class="fas fa-arrow-up"></i> +18 دقيقة
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                <h3 style="margin-bottom: 10px;">نمو السيرفر</h3>
+                <div class="stat-number" style="font-size: 2rem;">34%</div>
+                <div style="color: var(--success); margin-top: 10px; font-size: 0.9rem;">
+                    <i class="fas fa-arrow-up"></i> الشهر الماضي
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-star" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+                <h3 style="margin-bottom: 10px;">تقييم اللاعبين</h3>
+                <div class="stat-number" style="font-size: 2rem;">4.8/5</div>
+                <div style="color: var(--success); margin-top: 10px; font-size: 0.9rem;">
+                    <i class="fas fa-star"></i> 245 تقييم
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم فريق العمل -->
+    <section class="team-section">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2 style="font-size: 2.5rem; color: var(--primary);">فريق العمل</h2>
+            <p style="color: var(--text-muted);">العقول المدبرة وراء نجاح السيرفر</p>
+        </div>
+        
+        <div class="team-grid">
+            <div class="discord-card">
+                <div style="height: 80px; background: linear-gradient(45deg, #6C5CE7, #00cec9);"></div>
+                <div style="width: 90px; height: 90px; border-radius: 50%; border: 5px solid var(--dark-card); margin: -45px auto 15px; position: relative; background: var(--dark-card); padding: 5px;">
+                    <div style="width: 100%; height: 100%; border-radius: 50%; background: url('https://picsum.photos/seed/jc1/200/200') center/cover;"></div>
+                    <div style="width: 20px; height: 20px; background: #2ecc71; border: 4px solid var(--dark-card); border-radius: 50%; position: absolute; bottom: 5px; right: 5px;"></div>
+                </div>
+                <div style="text-align: center; padding: 0 20px 30px;">
+                    <div style="font-size: 1.3rem; font-weight: bold; margin-bottom: 5px;">JC_Dev</div>
+                    <span style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; display: block;">ID: 1234</span>
+                    <div style="margin-bottom: 20px;">
+                        <i class="fas fa-certificate" style="margin: 0 5px; color: var(--text-muted); font-size: 1.1rem;"></i>
+                        <i class="fas fa-check-circle" style="margin: 0 5px; color: var(--text-muted); font-size: 1.1rem;"></i>
+                    </div>
+                    <div>
+                        <span style="display: inline-block; padding: 5px 12px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; margin: 3px; color: #fff; background: #ed4245;">Owner</span>
+                        <span style="display: inline-block; padding: 5px 12px; border-radius: 5px; font-size: 0.8rem; font-weight: bold; margin: 3px; color: #fff; background: #5865F2;">Developer</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- بطاقات أخرى بنفس الهيكل -->
+        </div>
+    </section>
+
+    <!-- نموذج التقديم -->
+    <section class="apply-section" id="apply">
+        <div class="form-container">
+            <div class="form-title">
+                <h2>طلب انضمام للإدارة</h2>
+                <p style="color: var(--text-muted);">يرجى ملء البيانات بدقة، سيتم مراجعة طلبك والتواصل معك</p>
+            </div>
+            
+            <form id="adminForm">
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 10px; color: var(--text-muted); font-weight: 600;">الاسم الكامل</label>
+                    <input type="text" class="form-control" placeholder="الاسم الحقيقي" required>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 10px; color: var(--text-muted); font-weight: 600;">اسم اللاعب (IG Name)</label>
+                    <input type="text" class="form-control" placeholder="Player_Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 10px; color: var(--text-muted); font-weight: 600;">العمر</label>
+                    <input type="number" class="form-control" placeholder="18+" required min="16">
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 10px; color: var(--text-muted); font-weight: 600;">معرف ديسكورد (Discord ID)</label>
+                    <input type="text" class="form-control" placeholder="User#1234" required>
+                </div>
+                
+                <div class="form-group">
+                    <label style="display: block; margin-bottom: 10px; color: var(--text-muted); font-weight: 600;">خبراتك السابقة</label>
+                    <textarea class="form-control" rows="4" placeholder="اذكر السيرفرات التي عملت بها..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> إرسال الطلب
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h5>روابط سريعة</h5>
+                <ul style="list-style: none; color: var(--text-muted);">
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: inherit; text-decoration: none;">القوانين</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: inherit; text-decoration: none;">المتجر</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#" style="color: inherit; text-decoration: none;">التحميلات</a></li>
+                    <li style="margin-bottom: 10px;"><a href="#apply" style="color: inherit; text-decoration: none;">التقديم للإدارة</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h5>الدعم</h5>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    للاستفسارات والدعم التقني:<br>
+                    <a href="https://discord.gg/AwHZhcSnyA" target="_blank" style="color: var(--primary); text-decoration: none;">
+                        <i class="fab fa-discord"></i> Discord Server
+                    </a>
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h5>حقوق النشر</h5>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    جميع الحقوق محفوظة لسيرفر SAMP MOBILE V5.<br>
+                    يمنع نسخ المحتوى دون إذن.<br>
+                    © 2023 جميع الحقوق محفوظة
+                </p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 SAMP MOBILE. Developed with <i class="fas fa-heart" style="color: #eb459e;"></i> by <span>1s_ONR</span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    
+    <script>
+        // متغيرات التطبيق
+        let isControlPanelVisible = false;
+        let isLightMode = false;
+        let isMusicEnabled = false;
+        let isSoundEnabled = true;
+        
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            initControls();
+            initTabs();
+            initFAQ();
+            initForm();
+            initVideo();
+            initScrollEffects();
+            
+            // عرض رسالة ترحيب
+            setTimeout(() => {
+                showToast('مرحباً بك في SAMP MOBILE V5! 🎮', 'success');
+            }, 1000);
+        });
+        
+        // تهيئة عناصر التحكم
+        function initControls() {
+            // زر التحكم الرئيسي
+            const toggleControl = document.getElementById('toggleControl');
+            const controlPanel = document.getElementById('controlPanel');
+            
+            toggleControl.addEventListener('click', function() {
+                isControlPanelVisible = !isControlPanelVisible;
+                controlPanel.classList.toggle('hidden');
+                this.querySelector('i').classList.toggle('fa-spin');
+                
+                // تشغيل صوت النقر
+                playSound('click');
+            });
+            
+            // تبديل الوضع الفاتح/الداكن
+            const themeToggle = document.getElementById('themeToggle');
+            themeToggle.addEventListener('click', function() {
+                isLightMode = !isLightMode;
+                document.body.classList.toggle('light-mode');
+                
+                const icon = this.querySelector('i');
+                icon.className = isLightMode ? 'fas fa-sun' : 'fas fa-moon';
+                
+                showToast(isLightMode ? 'تم تفعيل الوضع الفاتح ☀️' : 'تم تفعيل الوضع الداكن 🌙', 'info');
+                playSound('toggle');
+            });
+            
+            // تبديل الموسيقى
+            const musicToggle = document.getElementById('musicToggle');
+            musicToggle.addEventListener('click', function() {
+                isMusicEnabled = !isMusicEnabled;
+                
+                const icon = this.querySelector('i');
+                icon.className = isMusicEnabled ? 'fas fa-volume-mute' : 'fas fa-music';
+                
+                showToast(isMusicEnabled ? 'تم تشغيل الموسيقى 🔊' : 'تم إيقاف الموسيقى 🔇', 'info');
+                playSound('toggle');
+            });
+            
+            // تبديل الأصوات
+            const soundToggle = document.getElementById('soundToggle');
+            soundToggle.addEventListener('click', function() {
+                isSoundEnabled = !isSoundEnabled;
+                
+                const icon = this.querySelector('i');
+                icon.className = isSoundEnabled ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+                
+                showToast(isSoundEnabled ? 'تم تفعيل الأصوات 🔊' : 'تم إيقاف الأصوات 🔇', 'info');
+                playSound('toggle');
+            });
+            
+            // زر العودة للأعلى
+            const logoBtn = document.getElementById('logoBtn');
+            logoBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                playSound('click');
+            });
+            
+            // زر الجولة المصورة
+            const videoTourBtn = document.getElementById('videoTourBtn');
+            videoTourBtn.addEventListener('click', function() {
+                openVideoModal();
+                playSound('click');
+            });
+        }
+        
+        // تهيئة التبويبات
+        function initTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // إزالة النشاط من جميع الأزرار
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    // إخفاء جميع المحتويات
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // إضافة النشاط للزر الحالي
+                    this.classList.add('active');
+                    // إظهار المحتوى المطلوب
+                    document.getElementById(tabId).classList.add('active');
+                    
+                    playSound('click');
+                });
+            });
+        }
+        
+        // تهيئة الأسئلة الشائعة
+        function initFAQ() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const answer = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    answer.classList.toggle('active');
+                    icon.classList.toggle('fa-chevron-down');
+                    icon.classList.toggle('fa-chevron-up');
+                    
+                    playSound('click');
+                });
+            });
+        }
+        
+        // تهيئة النموذج
+        function initForm() {
+            const form = document.getElementById('adminForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // التحقق من الحقول المطلوبة
+                const inputs = this.querySelectorAll('input[required], textarea[required]');
+                let isValid = true;
+                
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        input.style.borderColor = 'var(--error)';
+                        isValid = false;
+                    } else {
+                        input.style.borderColor = '';
+                    }
+                });
+                
+                if (isValid) {
+                    const submitBtn = this.querySelector('.submit-btn');
+                    const originalText = submitBtn.innerHTML;
+                    
+                    // تغيير نص الزر
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+                    submitBtn.disabled = true;
+                    
+                    // محاكاة إرسال البيانات
+                    setTimeout(() => {
+                        showToast('تم إرسال طلبك بنجاح! 🎉', 'success');
+                        
+                        // إعادة تعيين النموذج
+                        form.reset();
+                        
+                        // إعادة الزر لحالته الأصلية
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        
+                        // تشغيل صوت النجاح
+                        playSound('success');
+                    }, 2000);
+                } else {
+                    showToast('يرجى ملء جميع الحقول المطلوبة!', 'error');
+                    playSound('error');
+                }
+            });
+        }
+        
+        // تهيئة الفيديو
+        function initVideo() {
+            const closeModal = document.querySelector('.close-modal');
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('tourVideo');
+            
+            // إغلاق المودال
+            closeModal.addEventListener('click', function() {
+                modal.style.display = 'none';
+                video.pause();
+                playSound('click');
+            });
+            
+            // إغلاق المودال عند النقر خارج المحتوى
+            window.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    video.pause();
+                }
+            });
+        }
+        
+        // فتح مودال الفيديو
+        function openVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const video = document.getElementById('tourVideo');
+            
+            modal.style.display = 'flex';
+            video.play().catch(e => console.log('تلقائي التشغيل غير مسموح:', e));
+        }
+        
+        // تأثيرات التمرير
+        function initScrollEffects() {
+            // مؤشر التقدم
+            window.addEventListener('scroll', function() {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.querySelector('.progress-bar').style.width = scrolled + '%';
+                
+                // تأثير الهيدر
+                const header = document.getElementById('mainHeader');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // تأثيرات الظهور للعناصر
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // تطبيق التأثير على العناصر
+            document.querySelectorAll('.stat-item, .info-card, .discord-card, .stat-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        }
+        
+        // تشغيل الأصوات
+        function playSound(type) {
+            if (!isSoundEnabled) return;
+            
+            const sounds = {
+                click: 'https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3',
+                toggle: 'https://assets.mixkit.co/sfx/preview/mixkit-light-switch-click-1161.mp3',
+                success: 'https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3',
+                error: 'https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3'
+            };
+            
+            if (sounds[type]) {
+                const audio = new Audio(sounds[type]);
+                audio.volume = 0.3;
+                audio.play().catch(e => console.log('خطأ في تشغيل الصوت:', e));
+            }
+        }
+        
+        // عرض الإشعارات
+        function showToast(message, type = 'info') {
+            const colors = {
+                success: 'linear-gradient(to right, #00b894, #00cec9)',
+                error: 'linear-gradient(to right, #ff7675, #e17055)',
+                info: 'linear-gradient(to right, #6C5CE7, #a29bfe)'
+            };
+            
+            Toastify({
+                text: message,
+                duration: 3000,
+                gravity: "top",
+                position: "right",
+                style: {
+                    background: colors[type] || colors.info,
+                    borderRadius: "10px",
+                    fontFamily: "'Cairo', sans-serif",
+                    fontSize: "14px",
+                    padding: "15px 20px"
+                }
+            }).showToast();
+        }
+        
+        // تأثيرات إضافية للأزرار
+        document.querySelectorAll('.btn, .nav-btn, .tab-btn, .control-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                if (isSoundEnabled) {
+                    playSound('click');
+                }
+            });
+            
+            // تأثير الاهتزاز عند النقر
+            btn.addEventListener('click', function(e) {
+                if (this.classList.contains('btn') || this.classList.contains('nav-btn')) {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
